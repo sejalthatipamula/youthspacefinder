@@ -1,6 +1,6 @@
 # Host Space Listing
 
-[Host Workflow](host-workflow.md) · [Host Registration](host-registration.md) · [Host Data Models](host-data-models.md) · [Address Validation](address-validation.md) · [All Data Models](data-models.md)
+[Host Workflow](host-workflow.md) · [Host Registration](host-registration.md) · [Host Data Models](host-data-models.md) · [Address Validation](address-validation.md) · [Admin Workflow](admin-workflow.md) · [All Data Models](data-models.md)
 
 Host Space Listing lets verified hosts publish the spaces they offer, so students can discover them and request them. It supports the platform goals of providing a centralized space directory, displaying availability and time slots, and making free, discounted, and sponsored spaces easier to find.
 
@@ -249,7 +249,7 @@ Contact between students and hosts goes through in-platform messages tied to a b
 | Set availability | Space ID, start, end, type, recurrence | Save `Availability` with `spaceId` |
 | Submit for approval | Draft space and required fields | Set status to `PendingApproval` and create an Admin case (`ListingApproval`) |
 | Admin approves | Space, organization status, address status | Set status to `Live` and save an `AuditEntry` |
-| Edit a live space | Member role, `Space.hostOrgId` | Update `Space`. Major changes (address, capacity, type) return it to `PendingApproval` |
+| Edit a live space | Member role, `Space.hostOrgId` | Update `Space`. Major changes (address, capacity, type, pricing type) return it to `PendingApproval` |
 | Hide or show a space | Member role, `Space.hostOrgId` | Toggle status between `Live` and `Hidden` |
 | Delete a space | Member role, future `Confirmed` bookings | Delete `Space`, or block with a message listing the bookings |
 | Browse spaces | `Live` spaces, availability, `Confirmed` bookings | None |
