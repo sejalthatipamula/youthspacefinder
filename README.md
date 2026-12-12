@@ -49,6 +49,7 @@ Students can fundraise for their events on their own. Youth Space Finder doesn't
 
 - [Initiative registration](initiative-registration.md)
 - [Host registration (new and returning hosts)](host-registration.md)
+- [Reviewer registration](reviewer-registration.md)
 - [Host space listing](host-space-listing.md)
 - [Address validation](address-validation.md)
 

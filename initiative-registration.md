@@ -36,15 +36,16 @@ flowchart TD
     B["Choose type: SchoolClub, StudentNonprofit, or IndependentInitiative"]
     C["Enter basics: name, mission, category, focus area"]
     D["Enter type-specific details"]
-    E["Add co-leads (optional) and the Reviewer's email"]
+    E["Add co-leads (optional) and the Reviewer (email or sponsor code)"]
     F["Choose event visibility"]
     G["Submit: status PendingReview"]
+    S["Reviewer accepts sponsorship"]
     H{"Reviewer decision"}
     I["Approved: can request spaces"]
     J["ChangesRequested: student edits and resubmits"]
     K["Rejected"]
 
-    A --> B --> C --> D --> E --> F --> G --> H
+    A --> B --> C --> D --> E --> F --> G --> S --> H
     H -->|Approve| I
     H -->|Request changes| J --> G
     H -->|Reject| K
@@ -63,13 +64,15 @@ flowchart TD
 | Age range of participants | Yes | Ages 5–19 |
 | Lead student | Yes | The signed-in student, who must be `Active` |
 | Co-leads | No | Up to 5. Each must have an `Active` student account. |
-| Reviewer email | Yes | Valid email. Can't be the lead's own or a guardian's email. |
+| Reviewer | Yes | Reviewer's email or a sponsor code. Can't be the lead's own email, a guardian's email, or a member's email. See [reviewer-registration.md](reviewer-registration.md) for who can be a reviewer for each type. |
 | School name and faculty advisor | `SchoolClub` only | Advisor email should match the school's domain when possible |
 | Legal name, EIN, website | `StudentNonprofit` only | EIN must be 9 digits if provided |
 | Event visibility | Yes | `Public` (events listed on the public page) or `Private` |
 | Home city or ZIP | Yes | 5-digit US ZIP |
 
 ## Rules
+
+- The initiative stays `PendingReview` until its reviewer accepts sponsorship and approves it. If the invite expires after 7 days, the student is asked to name another reviewer.
 
 - A student can lead up to 3 active initiatives.
 - Duplicate names in the same ZIP are flagged so the student can join the existing initiative instead.

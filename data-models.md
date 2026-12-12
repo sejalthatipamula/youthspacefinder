@@ -1,6 +1,6 @@
 # Youth Space Finder Data Models (Overview)
 
-Role details: [Host](host-data-models.md) · [Student](student-data-models.md) · [Reviewer](reviewer-data-models.md) · [Admin](admin-data-models.md) · [Address](address-validation.md)
+Role details: [Host](host-data-models.md) · [Student](student-data-models.md) · [Reviewer](reviewer-data-models.md) · [Admin](admin-data-models.md) · [Reviewer Registration](reviewer-registration.md) · [Address](address-validation.md)
 
 ```mermaid
 erDiagram
@@ -14,6 +14,8 @@ erDiagram
     STUDENT ||--o| GUARDIAN_CONSENT : "needs if under 18"
     STUDENT ||--o{ INITIATIVE : leads
     REVIEWER ||--o{ INITIATIVE : sponsors
+    INITIATIVE ||--o{ SPONSOR_INVITE : sends
+    REVIEWER ||--o{ SPONSOR_INVITE : receives
     INITIATIVE ||--o{ BOOKING : makes
     REVIEWER ||--o{ REVIEW_DECISION : makes
     INITIATIVE ||--o{ STANDING_APPROVAL : has
@@ -34,7 +36,8 @@ Out of scope, so there are no models for donations, fundraising campaigns, grant
 | HostOrganization | `PendingVerification`, `Verified`, `Rejected`, `Inactive`, `Suspended` |
 | HostMember | `Invited`, `PendingApproval`, `Active`, `Removed` |
 | JoinRequest | `Pending`, `Approved`, `Declined`, `Escalated` |
-| Reviewer | `PendingVerification`, `Verified`, `Suspended` |
+| Reviewer | `PendingVerification`, `Verified`, `Rejected`, `ReverificationDue`, `Suspended` |
+| SponsorInvite | `Sent`, `Accepted`, `Declined`, `Expired`, `Blocked` |
 | Space | `Draft`, `PendingApproval`, `Live`, `Paused`, `Hidden` |
 | Address | `Validated`, `CorrectedAccepted`, `PinOnly`, `NeedsReview`, `Invalid` |
 | Initiative | `Draft`, `PendingReview`, `Approved`, `ChangesRequested`, `Rejected`, `RenewalDue`, `Archived` |
