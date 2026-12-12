@@ -1,6 +1,6 @@
 # Host Registration
 
-[Host Workflow](host-workflow.md) · [Host Space Listing](host-space-listing.md) · [Host Data Models](host-data-models.md) · [Address Validation](address-validation.md) · [Admin Workflow](admin-workflow.md) · [All Data Models](data-models.md)
+[Host Workflow](host-workflow.md) · [Host Space Listing](Host-space-listing.md) · [Host Data Models](host-data-models.md) · [Address Validation](address-validation.md) · [Admin Workflow](admin-workflow.md) · [All Data Models](data-models.md)
 
 Host Registration is how a venue (library, church, community center, parks department, or private hall) joins Youth Space Finder so it can list spaces for student initiatives. It supports the goal of connecting students with space providers.
 
@@ -79,7 +79,7 @@ flowchart TD
 7. **Accept terms.** The host accepts the terms of use and confirms they understand that the platform only connects students with spaces and does not handle payments.
 8. **Submit.** The `HostOrganization` is saved as `PendingVerification`, the host becomes its `Owner`, and the app creates an Admin case (`HostVerification`).
 9. **Admin review.** Admin verifies the organization, asks for more information (`WaitingForInfo`), or rejects it with a reason. See [Admin Workflow](admin-workflow.md).
-10. **Verified.** The host receives an email and lands on the host dashboard. They can now create their first space. See [Host Space Listing](host-space-listing.md).
+10. **Verified.** The host receives an email and lands on the host dashboard. They can now create their first space. See [Host Space Listing](Host-space-listing.md).
 
 While `PendingVerification`, the host can edit their profile and create `Draft` spaces, but cannot submit spaces for approval or have them shown to students.
 
