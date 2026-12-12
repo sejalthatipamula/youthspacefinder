@@ -1,6 +1,6 @@
 # Student Data Models
 
-[Student Workflow](student-workflow.md) · [All Data Models](data-models.md)
+[Student Workflow](student-workflow.md) · [Initiative Registration](initiative-registration.md) · [All Data Models](data-models.md)
 
 ## Student
 
@@ -12,7 +12,6 @@
   "email": "aria@example.com",
   "dateOfBirth": "2011-04-12",
   "school": "Jackson High School",
-  "grade": 10,
   "zip": "98012",
   "status": "Active",
   "noShowCount": 0,
@@ -40,24 +39,57 @@
 
 ## Initiative
 
-The student group that books spaces. It replaces `RenterOrganization` in the host docs.
+The student group that requests spaces. Registration rules are in [initiative-registration.md](initiative-registration.md).
 
 ```json
 {
   "id": "ini_001",
-  "title": "Mill Creek Math Circle",
-  "description": "Weekly peer tutoring for middle schoolers",
-  "category": "Study",
+  "name": "Mill Creek Math Circle",
+  "type": "SchoolClub",
+  "mission": "Free weekly peer tutoring so middle schoolers build confidence in math.",
+  "category": "Education",
+  "focusArea": "Middle school math",
   "leadStudentId": "stu_001",
   "coLeadStudentIds": ["stu_002"],
   "reviewerId": "rev_001",
   "expectedGroupSize": 15,
-  "ageRange": "11-14",
+  "ageRange": { "min": 11, "max": 14 },
+  "homeZip": "98012",
+  "schoolDetails": { "schoolName": "Jackson High School", "advisorEmail": "arao@school.edu" },
+  "nonprofitDetails": null,
+  "eventVisibility": "Public",
+  "approvedAt": "2026-09-10T17:00:00Z",
+  "renewalDueAt": "2027-08-31",
   "status": "Approved"
 }
 ```
 
-`status`: `PendingReview` | `Approved` | `ChangesRequested` | `Rejected` | `Archived`
+`type`: `SchoolClub` | `StudentNonprofit` | `IndependentInitiative`
+`category`: `Education` | `Service` | `Arts` | `STEM` | `Sports` | `Cultural` | `Other`
+`eventVisibility`: `Public` | `Private`
+`status`: `Draft` | `PendingReview` | `Approved` | `ChangesRequested` | `Rejected` | `RenewalDue` | `Archived`
+
+`nonprofitDetails` (for `StudentNonprofit` only): `{ "legalName": "...", "ein": "123456789", "website": "..." }`
+
+No fundraising, budget, or donation fields. These are out of scope.
+
+## PublicEvent
+
+A confirmed session that a `Public` initiative chooses to promote.
+
+```json
+{
+  "id": "evt_001",
+  "bookingId": "bkg_001",
+  "initiativeId": "ini_001",
+  "title": "Free Math Help Night",
+  "description": "Drop-in tutoring for grades 6-8",
+  "openToPublic": true,
+  "status": "Published"
+}
+```
+
+`status`: `Published` | `Unpublished`. Shows the initiative name, title, date, and venue only, with no student names, ages, or schools.
 
 ## Booking (student-facing fields)
 
@@ -95,4 +127,4 @@ The student group that books spaces. It replaces `RenterOrganization` in the hos
 - One `Student` can lead or co-lead several `Initiative` records.
 - Each `Initiative` has one `Reviewer`.
 - One `Initiative` can have many `Booking` records.
-- Each `Booking` can have one `CheckIn` and one `Review`.
+- Each `Booking` can have one `CheckIn`, one `Review`, and one `PublicEvent`.

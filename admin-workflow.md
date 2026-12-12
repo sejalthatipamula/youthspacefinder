@@ -10,6 +10,18 @@ Admins use this dashboard to review reported listings, account issues, and booki
 | Case details | Report reason, submitted details, linked records, and case history | Assign the case to themselves, review the details, or request more information |
 | Decision panel | Available actions for the case type | Resolve with no action, hide a listing, or cancel a disputed booking when appropriate. Every decision requires a reason. |
 
+## Cases created by the system
+
+Some cases aren't user reports. The platform creates them so an admin can approve something before it goes live.
+
+| Case type | Created when | Admin decision |
+| --- | --- | --- |
+| `HostVerification` | A new host organization registers. See [host-registration.md](host-registration.md). | Verify (`Verified`) or reject. Check the proof of authority. |
+| `ListingApproval` | A host organization submits its first space. See [host-space-listing.md](host-space-listing.md). | Approve (`Live`) or ask for changes |
+| `AddressReview` | An address is `NeedsReview`, such as a map pin, a rejected correction, or validation being unavailable. See [address-validation.md](address-validation.md). | Approve the address or ask the host to fix it |
+| `JoinRequestEscalation` | A returning host's join request gets no answer from the organization's owner within 5 days | Approve or decline the join request |
+| `ReviewerVerification` | A new reviewer signs up | Verify or reject |
+
 ## How the workflow works
 
 ```mermaid
@@ -27,7 +39,7 @@ flowchart TD
     I --> J["Send the outcome to the relevant users"]
 ```
 
-1. **Receive a report.** A host or nonprofit submits a report. The app creates an `Open` case and links it to the listing, booking, or account involved.
+1. **Receive a report.** A host, student, or reviewer submits a report, or the system creates a case (see below). The app creates an `Open` case and links it to the listing, booking, or account involved.
 2. **Take the case.** An admin assigns the case to themselves and moves it to `InReview`. The case page shows what was reported and the current state of the linked records.
 3. **Ask for details if needed.** The admin sends a question and moves the case to `WaitingForInfo`. When the user responds, the case returns to `InReview`.
 4. **Make a decision.** If the case needs action, the admin updates the relevant record. For example, hiding a listing removes it from search and prevents new requests. If no action is needed, the admin selects `NoAction`.
@@ -45,4 +57,4 @@ flowchart TD
 
 ## Example
 
-A teen nonprofit reports that a listing says it holds 50 people, but the host confirms the room only holds 25. An admin reviews the report, hides the listing, and records the reason. The host gets a message explaining what to correct, and the nonprofit gets an update that the report was resolved.
+A student initiative reports that a listing says it holds 50 people, but the host confirms the room only holds 25. An admin reviews the report, hides the listing, and records the reason. The host gets a message explaining what to correct, and the initiative gets an update that the report was resolved.

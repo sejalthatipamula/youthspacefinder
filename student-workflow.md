@@ -1,35 +1,40 @@
 # Student Workflow
 
-[Student Data Models](student-data-models.md) · [All Data Models](data-models.md)
+[Student Data Models](student-data-models.md) · [Initiative Registration](initiative-registration.md) · [All Data Models](data-models.md)
 
-A `Student` leads an initiative (a study group, club, workshop, or service project) and books community spaces such as libraries, churches, and parks to run sessions.
+A `Student` leads or co-leads an initiative, such as a school club, a student nonprofit, or an independent project. They use the platform to find and request community spaces. The initiative stays responsible for its own event planning, fundraising, and execution. The platform only helps it find a space.
 
 ```mermaid
 flowchart TD
-    A["Student signs up"]
+    A["Student creates an account"]
     B{"Under 18?"}
     C["Guardian approves by email"]
-    D["Student creates an Initiative"]
+    D["Student registers an Initiative or joins one"]
     E["Reviewer approves the Initiative"]
-    F["Student searches spaces"]
+    F["Student searches the space directory"]
     G["Student requests a time slot"]
-    H["Reviewer approves the session request"]
-    I["Host approves the booking"]
-    J["Session happens and student checks in"]
-    K["Student leaves feedback"]
+    H["Reviewer approves the request"]
+    I["Host approves the request"]
+    J["Event is promoted (if Public)"]
+    K["Session happens and student checks in"]
+    L["Student leaves feedback"]
 
     A --> B
     B -->|Yes| C --> D
     B -->|No| D
-    D --> E --> F --> G --> H --> I --> J --> K
+    D --> E --> F --> G --> H --> I --> J --> K --> L
 ```
 
 ## 1. Onboarding
 
+Onboarding has two parts. The **student account** identifies the person. The **initiative** identifies the group that requests spaces.
+
 1. Student signs up with an email address and verifies it.
-2. Student enters their profile details: name, date of birth, school, and grade.
+2. Student enters profile details: name, date of birth, school (optional for independent initiatives), and ZIP.
 3. If the student is under 18, the app emails their guardian. The account stays `PendingGuardian` until the guardian approves.
-4. The account becomes `Active`, and the student can create an initiative.
+4. The account becomes `Active`.
+5. The student registers a new initiative or accepts an invite to co-lead an existing one. See [initiative-registration.md](initiative-registration.md).
+6. Once the initiative is `Approved`, the student can request spaces.
 
 Students under 13 aren't supported in version 1. Supporting them would require verifiable parental consent under COPPA.
 
@@ -37,32 +42,38 @@ Students under 13 aren't supported in version 1. Supporting them would require v
 
 | When | Information |
 | --- | --- |
-| Sign-up | Name, email, date of birth, school, grade, city or ZIP |
+| Account sign-up | Name, email, date of birth, school (optional), ZIP |
 | Guardian consent (under 18) | Guardian name, guardian email, guardian phone |
-| Create an initiative | Title, description, category (study, club, service, arts, sports), expected group size, age range, and the email of a Reviewer (adult sponsor) |
-| Request a booking | Space, date, start and end time, session purpose, attendee count, adult on site, and any equipment needed |
+| Initiative registration | Type (`SchoolClub`, `StudentNonprofit`, `IndependentInitiative`), name, mission, category, group size, age range, Reviewer email, type-specific details, and event visibility. See [initiative-registration.md](initiative-registration.md). |
+| Space request | Space, date, start and end time, session purpose, attendee count, adult on site, and any equipment needed |
+| Event promotion (optional) | Public event title, short description, and whether it's open to the public |
+
+The platform does **not** collect fundraising goals, budgets, donation links, or payment details.
 
 ## 3. Actions
 
-- Create, edit, and archive their initiatives
-- Invite co-leads (other students) to an initiative
-- Search spaces by location, date, capacity, type (library, church, park), and price (free first)
-- Request a booking, edit it before review, or cancel it
-- See booking status and any messages from the host or reviewer
+- Register, edit, renew, and archive initiatives
+- Invite co-leads, or accept an invite to an existing initiative
+- Search the space directory by location, date, capacity, space type, pricing type (Free, Discounted, Sponsored, Paid), amenities, and accessibility
+- Request a space, edit it before review, or cancel it
+- See request status and messages from the host or reviewer
+- Promote a confirmed event on the public events page (only for `Public` initiatives)
 - Check in at the start of a session
-- Leave a rating and feedback for the space after the session
+- Leave a rating and feedback for the space
 - Report a problem with a space or host, which creates a `Case` for Admin
 
 ## 4. Rules and permissions
 
 - The student must have an `Active` account. Under-18 accounts need guardian approval.
-- The student must be the lead or a co-lead of an `Approved` initiative before booking.
-- Every booking needs a named adult (the Reviewer or someone they assign) present on site.
+- The student must be the lead or a co-lead of an `Approved` initiative to request a space. Initiatives in `RenewalDue` can't make new requests.
+- Every request needs a named adult (the Reviewer or someone they assign) present on site.
 - Attendee count can't exceed the space's capacity.
-- The requested time must fall inside the space's open `Availability` and can't overlap a `Confirmed` booking.
-- Limits: at most 3 pending requests at a time, and requests must be made at least 72 hours ahead (hosts can override the notice period).
-- A student can cancel without penalty up to 24 hours before the session. Three no-shows lead to a temporary booking pause.
-- Students can't see other students' personal details, and hosts only see the initiative name, the lead's first name, and the adult on site.
+- The requested time must fall inside the space's open `Availability`, can't overlap a `Confirmed` request, and must respect the space's minimum notice and maximum length.
+- At most 3 pending requests per initiative at a time.
+- A student can cancel without penalty up to 24 hours before the session. Three no-shows lead to a temporary pause on new requests.
+- For `Paid` or `Discounted` spaces, the initiative pays the host directly. The platform isn't involved.
+- Students can't see other students' personal details. Hosts only see the initiative name, type, and mission, the lead's first name, and the adult on site.
+- Public event listings never show students' full names, ages, or schools. They show only the initiative name, event title, date, and venue.
 
 ## 5. How actions move through the system
 
@@ -82,18 +93,19 @@ stateDiagram-v2
     Completed --> [*]
 ```
 
-Each status change sends a notification to the student, the reviewer, and (from `PendingHost` onward) the host.
+Each status change notifies the student, the reviewer, and (from `PendingHost` onward) the host. When a `Public` initiative's request is `Confirmed`, the student can publish it to the events page. Cancelling removes it.
 
 ## 6. Data used at each step
 
 | Step | Data used | Data saved or updated |
 | --- | --- | --- |
-| Sign up | Email, name, date of birth, school | Create `Student` with status `PendingGuardian` or `Active` |
+| Sign up | Email, name, date of birth, ZIP | Create `Student` with status `PendingGuardian` or `Active` |
 | Guardian consent | Guardian contact and consent token | Create `GuardianConsent` and set `Student.status` to `Active` |
-| Create an initiative | Initiative details and Reviewer email | Create `Initiative` with status `PendingReview` |
+| Register an initiative | Initiative details and Reviewer email | Create `Initiative` with status `PendingReview` |
 | Search spaces | Filters, `Space`, `Availability`, `Booking` (confirmed only) | None |
-| Request a booking | Space ID, initiative ID, times, purpose, attendee count, adult on site | Create `Booking` with status `PendingReview` |
-| Cancel | Booking ID and reason | Set `Booking.status` to `Cancelled` |
-| Check in | Booking ID, time, location | Create `CheckIn` |
+| Request a space | Space ID, initiative ID, times, purpose, attendee count, adult on site | Create `Booking` with status `PendingReview` |
+| Promote an event | Confirmed booking, event title and description | Create `PublicEvent` |
+| Cancel | Booking ID and reason | Set `Booking.status` to `Cancelled` and unpublish any `PublicEvent` |
+| Check in | Booking ID, time | Create `CheckIn` |
 | Feedback | Booking ID, rating, comment | Create `Review` |
 | Report a problem | Reason and linked records | Create `Case` with status `Open` |
