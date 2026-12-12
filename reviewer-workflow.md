@@ -45,7 +45,8 @@ flowchart TD
 ## 3. Actions
 
 - See a queue of initiatives and booking requests assigned to them
-- Approve, request changes to, or reject an initiative
+- Approve, request changes to, or reject an initiative registration. Check the initiative type's details: school and advisor for `SchoolClub`, legal name for `StudentNonprofit`. See [initiative-registration.md](initiative-registration.md).
+- Re-approve initiatives at yearly renewal (`RenewalDue` → `Approved`)
 - Approve or decline a session request, which sends it to the host or back to the student
 - Assign another verified adult as the on-site adult for a session
 - Set a recurring approval, such as "weekly Tuesday sessions at the same space through June", so repeat requests skip review
@@ -61,10 +62,11 @@ flowchart TD
 - A reviewer can sponsor at most 10 active initiatives (Admin can raise this).
 - Reviewers see student contact details only for their own initiatives.
 - Every decision is logged with a timestamp and reason.
+- Reviewers approve the initiative and its space requests only. They don't approve or manage fundraising or budgets, which are out of scope for the platform.
 
 ## 5. How actions move through the system
 
-- **Initiative:** `PendingReview` → `Approved`, `ChangesRequested` (student edits and resubmits), or `Rejected`
+- **Initiative:** `PendingReview` → `Approved`, `ChangesRequested` (student edits and resubmits), or `Rejected`. Each year, `Approved` → `RenewalDue` → `Approved`.
 - **Booking:** `PendingReview` → `PendingHost` (reviewer approves) or `Declined` (reviewer declines)
 - Approving a booking notifies the host and the student. Declining notifies the student with the reason.
 - Withdrawing sponsorship sets the initiative to `Archived` and its future bookings to `Cancelled`, and notifies hosts and students.

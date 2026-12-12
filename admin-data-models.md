@@ -31,8 +31,8 @@
 }
 ```
 
-`type`: `ListingReport` | `UserReport` | `BookingDispute` | `SafetyConcern` | `HostVerification` | `ReviewerVerification`
-`status`: `Open` | `InReview` | `Resolved`
+`type`: `ListingReport` | `UserReport` | `BookingDispute` | `SafetyConcern` | `HostVerification` | `ReviewerVerification` | `ListingApproval` | `AddressReview` | `JoinRequestEscalation`
+`status`: `Open` | `InReview` | `WaitingForInfo` | `Resolved`
 
 ## AdminAction
 
@@ -49,7 +49,7 @@
 }
 ```
 
-`action`: `NoAction` | `VerifyHost` | `VerifyReviewer` | `HideListing` | `RestoreListing` | `CancelBooking` | `PauseAccount` | `SuspendAccount` | `ReinstateAccount`
+`action`: `NoAction` | `VerifyHost` | `VerifyReviewer` | `ApproveListing` | `ApproveAddress` | `DecideJoinRequest` | `HideListing` | `RestoreListing` | `CancelBooking` | `PauseAccount` | `SuspendAccount` | `ReinstateAccount`
 
 ## AuditEntry
 
@@ -67,6 +67,6 @@ Saved for every admin action and every status change made by any role. Audit ent
 
 ## Relationships
 
-- One `Case` can link to many records (`Host`, `Space`, `Student`, `Initiative`, `Reviewer`, `Booking`).
+- One `Case` can link to many records (`HostOrganization`, `HostMember`, `Space`, `Address`, `Student`, `Initiative`, `Reviewer`, `Booking`).
 - One `Case` can have many `AdminAction` records.
 - Every `AdminAction` creates an `AuditEntry`.
