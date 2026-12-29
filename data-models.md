@@ -4,10 +4,10 @@ Role details: [Host](host-data-models.md) · [Student](student-data-models.md) �
 
 ```mermaid
 erDiagram
-    HOST_ORGANIZATION ||--|{ HOST_MEMBER : has
-    HOST_ORGANIZATION ||--o{ JOIN_REQUEST : receives
-    HOST_ORGANIZATION ||--|| ADDRESS : "located at"
-    HOST_ORGANIZATION ||--o{ SPACE : owns
+    EVENT_SPACE ||--|{ HOST_MEMBER : has
+    EVENT_SPACE ||--o{ JOIN_REQUEST : receives
+    EVENT_SPACE ||--|| ADDRESS : "located at"
+    EVENT_SPACE ||--|{ SPACE : owns
     SPACE ||--|| ADDRESS : "located at"
     SPACE ||--o{ AVAILABILITY : has
     SPACE ||--o{ BOOKING : receives
@@ -33,12 +33,12 @@ Out of scope, so there are no models for donations, fundraising campaigns, grant
 | Entity | Statuses |
 | --- | --- |
 | Student | `PendingGuardian`, `Active`, `Paused`, `Suspended` |
-| HostOrganization | `PendingVerification`, `Verified`, `Rejected`, `Inactive`, `Suspended` |
-| HostMember | `Invited`, `PendingApproval`, `Active`, `Removed` |
+| EventSpace (venue) | `PendingVerification`, `Verified`, `Paused`, `Suspended`, `Deactivated` |
+| HostMember | `Active`, `Removed` (roles: `Host`, `Co-Host`) |
 | JoinRequest | `Pending`, `Approved`, `Declined`, `Escalated` |
 | Reviewer | `PendingVerification`, `Verified`, `Rejected`, `ReverificationDue`, `Suspended` |
 | SponsorInvite | `Sent`, `Accepted`, `Declined`, `Expired`, `Blocked` |
-| Space | `Draft`, `PendingApproval`, `Live`, `Paused`, `Hidden` |
+| Space | `Draft`, `PendingApproval`, `Live`, `Hidden` |
 | Address | `Validated`, `CorrectedAccepted`, `PinOnly`, `NeedsReview`, `Invalid` |
 | Initiative | `Draft`, `PendingReview`, `Approved`, `ChangesRequested`, `Rejected`, `RenewalDue`, `Archived` |
 | Booking | `Draft`, `PendingReview`, `PendingHost`, `Confirmed`, `Declined`, `Cancelled`, `Completed`, `NoShow` |
@@ -51,6 +51,6 @@ Out of scope, so there are no models for donations, fundraising campaigns, grant
 | --- | --- |
 | `Draft` → `PendingReview` | Student (lead or co-lead of an `Approved` initiative) |
 | `PendingReview` → `PendingHost` or `Declined` | Reviewer (skipped if a `StandingApproval` matches) |
-| `PendingHost` → `Confirmed` or `Declined` | Host member with `Owner` or `Manager` role (automatic if the space has auto-approve on) |
+| `PendingHost` → `Confirmed` or `Declined` | Host member with the `Host` or `Co-Host` role (automatic if the space has auto-approve on) |
 | any pending or `Confirmed` → `Cancelled` | Student, Host, or Admin |
 | `Confirmed` → `Completed` or `NoShow` | System, after the end time, based on `CheckIn` |

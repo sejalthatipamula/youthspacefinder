@@ -67,6 +67,6 @@ Saved for every admin action and every status change made by any role. Audit ent
 
 ## Relationships
 
-- One `Case` can link to many records (`HostOrganization`, `HostMember`, `Space`, `Address`, `Student`, `Initiative`, `Reviewer`, `Booking`).
+- One `Case` can link to many records (`EventSpace`, `HostMember`, `Space`, `Address`, `Student`, `Initiative`, `Reviewer`, `Booking`).
 - One `Case` can have many `AdminAction` records.
 - Every `AdminAction` creates an `AuditEntry`.

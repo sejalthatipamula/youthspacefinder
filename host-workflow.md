@@ -1,56 +1,71 @@
 # Host Workflow
 
-[Host Data Models](host-data-models.md) · [All Data Models](data-models.md)
+[Host Registration](host-registration.md) · [Host Space Listing](Host-space-listing.md) · [Host Data Models](host-data-models.md) · [Admin Workflow](admin-workflow.md) · [All Data Models](data-models.md)
 
-A host is a community venue, such as a library, church, community center, private hall, or parks department, that offers spaces to student initiatives. A venue is a `HostOrganization`. The people who manage it are `HostMember` records.
+A host organization (`HostOrganization`) is a venue, such as a library, church, community center, or parks department, that offers spaces to student initiatives. Staff of the venue (`HostMember`) manage its spaces and booking requests.
+
+Youth Space Finder only connects initiatives with spaces. It does not collect payments, donations, or fundraising money. Any fee for a space is arranged directly between the initiative and the host.
 
 ```mermaid
 flowchart TD
-    A["Host registers (new or returning)"]
-    B["Host lists a space"]
-    C["Student initiative requests a date and time"]
+    A["Host lists a space"]
+    AA["Admin approves the listing"]
+    B["Student initiative requests a date and time"]
     R["Reviewer approves the request"]
-    D{"Host reviews the request"}
-    E["Request confirmed and time slot reserved"]
-    F["Request declined and time slot stays open"]
+    C{"Host reviews the request"}
+    D["Booking confirmed and time slot reserved"]
+    E["Booking declined and time slot stays open"]
 
-    A --> B --> C
-    C -->|Request starts as PendingReview| R
-    R -->|Request moves to PendingHost| D
-    D -->|Approve if available| E
-    D -->|Decline| F
+    A -->|Space starts as PendingApproval| AA
+    AA -->|Space becomes Live| B
+    B -->|Booking starts as PendingReview| R
+    R -->|Booking moves to PendingHost| C
+    C -->|Approve if available| D
+    C -->|Decline| E
 ```
 
 ## Onboarding
 
-Hosts register as a **New Host** (venue not yet on the platform) or a **Returning Host** (signing in again, joining an organization a colleague already registered, or reactivating a lapsed organization). Full steps and validation rules are in [host-registration.md](host-registration.md).
+Hosts register as a new venue, as a returning host, or as a new member joining an existing venue. See [Host Registration](host-registration.md) for the full workflows, flowchart, and validation rules.
 
-1. New hosts create an account, enter organization details, pass [address validation](address-validation.md), and upload proof of authority.
-2. The organization stays `PendingVerification` until an Admin verifies it. Returning hosts who are already verified skip this step.
-3. The host lists spaces. The first listing goes to Admin as `PendingApproval` before it's `Live`.
+A new organization stays `PendingVerification` until an Admin verifies it. Only `Verified` organizations can publish spaces. See [Host Space Listing](Host-space-listing.md).
 
 ## Information the host provides
 
-- **Registration:** contact name, email, phone, role, organization name and type, validated address, website, and proof of authority. See [host-registration.md](host-registration.md).
-- **Each space:** name, type, description, location, capacity, amenities, accessibility, pricing type (Free, Discounted, Sponsored, or Paid), house rules, photos, availability, and booking settings. See [host-space-listing.md](host-space-listing.md).
+- Organization name, type, address, contact person, and phone
+- For each space: name, type (library room, church hall, park shelter), description, address, capacity, photos, amenities, pricing type (Free, Discounted, Sponsored, or Paid) with optional details, house rules, and accessibility details
+- Availability: recurring open hours and blocked dates
+- Booking settings: minimum notice, auto-approve on or off
 
 ## Actions
 
-- Create, edit, pause, or delete spaces
+- Create, edit, hide, or delete spaces
+- Submit a space for Admin approval
 - Set and update availability
 - Approve or decline requests in `PendingHost`
-- Turn on auto-approve for a space
-- Cancel a confirmed request with a reason (for example, a venue emergency)
-- Message the student and reviewer about a request through the platform
-- Invite colleagues and approve join requests (`Owner` role)
+- Turn on auto-approve for trusted initiatives
+- Cancel a confirmed booking with a reason (for example, a venue emergency)
+- Message the student and reviewer about a booking
+- Approve or decline requests from new staff to join the organization (Owner only)
 - Report a problem to Admin
+
+## Roles
+
+| Role | Can do |
+| --- | --- |
+| Owner | Everything a Manager can do, plus approve join requests, change member roles, remove members, and edit organization details |
+| Manager | Create, edit, hide, and delete spaces, set availability, approve or decline booking requests, and cancel confirmed bookings |
+| Viewer | View spaces and booking requests, read-only |
 
 ## Rules and permissions
 
 - Only members of a `Verified` organization can publish spaces.
-- A member can only manage spaces owned by their own organization, within their role (`Owner`, `Manager`, or `Viewer`).
-- Hosts only see requests that a reviewer has approved (`PendingHost`), not drafts.
-- Approval is blocked if the time overlaps a `Confirmed` request or falls outside availability.
-- Hosts see the initiative name, type, and mission, the lead's first name, and the adult on site. They don't see students' contact details or dates of birth.
-- The platform doesn't take payments. For `Paid` or `Discounted` spaces, the host and initiative arrange payment directly.
-- Cancelling a confirmed request within 24 hours of the start requires a reason and is reported to Admin.
+- Members of an organization that is `PendingVerification` can edit the profile and create `Draft` spaces, but cannot submit spaces for approval.
+- Members of an organization that is `Paused` or `Suspended` cannot create or edit spaces or respond to requests.
+- A member can manage a space only if they belong to the space's organization (`Space.hostOrgId`) with a role that allows the action (Owner or Manager). Viewers are read-only.
+- Every new listing goes to Admin as `PendingApproval` before it is `Live`. Major edits to a live space (address, capacity, type, or pricing type) send it back to `PendingApproval`.
+- A host only sees requests that a reviewer has approved (`PendingHost`), not drafts.
+- Approval is blocked if the time overlaps a `Confirmed` booking or falls outside availability.
+- Hosts see the initiative name, the lead's first name, and the adult on site. They don't see students' contact details or dates of birth.
+- Hiding or deleting a space does not cancel a `Confirmed` booking. The host must cancel it separately with a reason.
+- Cancelling a confirmed booking within 24 hours of the start requires a reason and is reported to Admin.

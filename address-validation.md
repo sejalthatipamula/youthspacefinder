@@ -1,13 +1,13 @@
 # Address Validation
 
-[Host Registration](host-registration.md) · [Host Space Listing](host-space-listing.md) · [All Data Models](data-models.md)
+[Host Registration](host-registration.md) · [Host Space Listing](Host-space-listing.md) · [All Data Models](data-models.md)
 
-Addresses are collected for host organizations and spaces only. Students give a ZIP code, never a home address.
+Addresses are collected for Event Spaces (venues) and their spaces only. Students give a ZIP code, never a home address.
 
 Validated addresses matter because they:
 - Put the right pin on the map so students can find the space
 - Power distance search
-- Detect duplicate host organizations (same `placeId`)
+- Detect duplicate Event Spaces (same `placeId`)
 
 ## Address data model
 
@@ -51,7 +51,7 @@ Validated addresses matter because they:
 | --- | --- | --- |
 | **Google Places Autocomplete + Address Validation API** (recommended) | Hosts pick from suggestions, so fewer typos. Validation returns standardized addresses, coordinates, and `placeId`. Works well with Google Maps for the map pin. | Usage is billed per request after a free monthly allowance. Needs an API key and a billing account. Check current pricing before launch. |
 | USPS Address API | Free, authoritative for US mail delivery | Doesn't return coordinates. Weak for parks and outdoor spaces. |
-| No validation (free text) | Simplest | Wrong pins, broken distance search, duplicate organizations |
+| No validation (free text) | Simplest | Wrong pins, broken distance search, duplicate Event Spaces |
 
 **Plan:** use Places Autocomplete on the address field so most addresses arrive already clean, and call Address Validation once when the host saves. Store the result so the same address isn't validated again. Keep the API key on the server side, and restrict it to these APIs and the app's domains.
 
@@ -89,7 +89,7 @@ flowchart TD
 | Address is complete and confirmed | Nothing extra | `Validated`, saved |
 | Small corrections, such as a ZIP fix or spelling | "Did you mean…?" with the suggested address | Accept → `CorrectedAccepted`. Keep original → `NeedsReview`. |
 | Missing street number or city | The missing field is highlighted | Must fix before saving |
-| Outdoor space with no street address (park shelter, field) | "Drop a pin on the map" option | `PinOnly`. Nearest address is stored for display. Goes to `NeedsReview` for the first listing. |
+| Outdoor space with no street address (park shelter, field) | "Drop a pin on the map" option | `PinOnly`. Nearest address is stored for display. Goes to `NeedsReview` so Admin can check the pin. |
 | Not found after 3 tries | "We couldn't find this address. Drop a pin or contact support." | `Invalid` can't be saved. A pin moves it to `NeedsReview`. |
 | Outside the US | "Only US addresses are supported right now" | Not saved |
 | Validation service is down | "We'll verify this address shortly" | Saved as `NeedsReview` and re-checked automatically within 24 hours |

@@ -16,10 +16,10 @@ Some cases aren't user reports. The platform creates them so an admin can approv
 
 | Case type | Created when | Admin decision |
 | --- | --- | --- |
-| `HostVerification` | A new host organization registers. See [host-registration.md](host-registration.md). | Verify (`Verified`) or reject. Check the proof of authority. |
-| `ListingApproval` | A host organization submits its first space. See [host-space-listing.md](host-space-listing.md). | Approve (`Live`) or ask for changes |
+| `HostVerification` | A new Event Space (venue) registers. See [host-registration.md](host-registration.md). | Verify (`Verified`), ask for more information, or reject. Check the verification proof. |
+| `ListingApproval` | A host submits a new space, or makes a major edit to a live space (address, capacity, type, or pricing type). See [Host-space-listing.md](Host-space-listing.md). | Approve (`Live`) or ask for changes |
 | `AddressReview` | An address is `NeedsReview`, such as a map pin, a rejected correction, or validation being unavailable. See [address-validation.md](address-validation.md). | Approve the address or ask the host to fix it |
-| `JoinRequestEscalation` | A returning host's join request gets no answer from the organization's owner within 5 days | Approve or decline the join request |
+| `JoinRequestEscalation` | A new staff member's join request gets no answer from the Event Space's Host within 7 days | Approve, decline, or contact the Host |
 | `ReviewerVerification` | A new reviewer signs up | Verify or reject |
 
 ## How the workflow works
