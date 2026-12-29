@@ -41,7 +41,7 @@ Students can fundraise for their events on their own. Youth Space Finder doesn't
 | Role | Who | Workflow | Data models |
 | --- | --- | --- | --- |
 | Student | Registers an initiative and requests spaces | [student-workflow.md](student-workflow.md) | [student-data-models.md](student-data-models.md) |
-| Reviewer | Trusted adult sponsor who vets initiatives and session requests | [reviewer-workflow.md](reviewer-workflow.md) | [reviewer-data-models.md](reviewer-data-models.md) |
+| Reviewer | Trusted adult (the club advisor for school clubs) who reviews initiatives and space requests | [reviewer-workflow.md](reviewer-workflow.md) | [reviewer-data-models.md](reviewer-data-models.md) |
 | Host | Venue that lists spaces and approves requests | [host-workflow.md](host-workflow.md) | [host-data-models.md](host-data-models.md) |
 | Admin | Verifies hosts and reviewers, handles reports and disputes | [admin-workflow.md](admin-workflow.md) | [admin-data-models.md](admin-data-models.md) |
 
@@ -57,4 +57,6 @@ Overview of all entities and statuses: [data-models.md](data-models.md)
 
 ## Request flow
 
-Student requests a space → Reviewer approves → Host approves → Confirmed → Completed
+**Initiative:** Draft → Reviewer review → Admin review → Approved
+
+**Space request:** Student requests a space → Reviewer approves → Host approves → Confirmed → Completed

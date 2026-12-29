@@ -20,7 +20,8 @@ Some cases aren't user reports. The platform creates them so an admin can approv
 | `ListingApproval` | A host submits a new space, or makes a major edit to a live space (address, capacity, type, or pricing type). See [Host-space-listing.md](Host-space-listing.md). | Approve (`Live`) or ask for changes |
 | `AddressReview` | An address is `NeedsReview`, such as a map pin, a rejected correction, or validation being unavailable. See [address-validation.md](address-validation.md). | Approve the address or ask the host to fix it |
 | `JoinRequestEscalation` | A new staff member's join request gets no answer from the Event Space's Host within 7 days | Approve, decline, or contact the Host |
-| `ReviewerVerification` | A new reviewer signs up | Verify or reject |
+| `ReviewerVerification` | A new reviewer signs up | Verify, ask for more information, or reject |
+| `InitiativeReview` | A Reviewer approves an initiative, and it moves to `PendingAdminReview`. See [initiative-registration.md](initiative-registration.md). | Approve (`Approved`), request changes, or reject. Check the type details and that the Reviewer fits the type (the club advisor for a `SchoolClub`). |
 
 ## How the workflow works
 

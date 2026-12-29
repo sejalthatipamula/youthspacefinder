@@ -31,7 +31,7 @@
 }
 ```
 
-`type`: `ListingReport` | `UserReport` | `BookingDispute` | `SafetyConcern` | `HostVerification` | `ReviewerVerification` | `ListingApproval` | `AddressReview` | `JoinRequestEscalation`
+`type`: `ListingReport` | `UserReport` | `BookingDispute` | `SafetyConcern` | `HostVerification` | `ReviewerVerification` | `ListingApproval` | `AddressReview` | `JoinRequestEscalation` | `InitiativeReview`
 `status`: `Open` | `InReview` | `WaitingForInfo` | `Resolved`
 
 ## AdminAction
@@ -49,7 +49,7 @@
 }
 ```
 
-`action`: `NoAction` | `VerifyHost` | `VerifyReviewer` | `ApproveListing` | `ApproveAddress` | `DecideJoinRequest` | `HideListing` | `RestoreListing` | `CancelBooking` | `PauseAccount` | `SuspendAccount` | `ReinstateAccount`
+`action`: `NoAction` | `VerifyHost` | `VerifyReviewer` | `ApproveInitiative` | `RequestInitiativeChanges` | `RejectInitiative` | `ApproveListing` | `ApproveAddress` | `DecideJoinRequest` | `HideListing` | `RestoreListing` | `CancelBooking` | `PauseAccount` | `SuspendAccount` | `ReinstateAccount`
 
 ## AuditEntry
 

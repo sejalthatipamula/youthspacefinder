@@ -13,20 +13,21 @@ erDiagram
     SPACE ||--o{ BOOKING : receives
     STUDENT ||--o| GUARDIAN_CONSENT : "needs if under 18"
     STUDENT ||--o{ INITIATIVE : leads
-    REVIEWER ||--o{ INITIATIVE : sponsors
-    INITIATIVE ||--o{ SPONSOR_INVITE : sends
-    REVIEWER ||--o{ SPONSOR_INVITE : receives
+    REVIEWER ||--o{ INITIATIVE : reviews
+    INITIATIVE ||--o{ REVIEWER_INVITE : sends
+    REVIEWER ||--o{ REVIEWER_INVITE : receives
+    INITIATIVE ||--o{ CO_LEAD_INVITE : sends
     INITIATIVE ||--o{ BOOKING : makes
     REVIEWER ||--o{ REVIEW_DECISION : makes
     INITIATIVE ||--o{ STANDING_APPROVAL : has
     BOOKING ||--o| CHECK_IN : has
     BOOKING ||--o| REVIEW : has
-    BOOKING ||--o| PUBLIC_EVENT : "promoted as"
+    BOOKING ||--o| EVENT_AD : "advertised by"
     CASE ||--o{ ADMIN_ACTION : has
     ADMIN ||--o{ ADMIN_ACTION : takes
 ```
 
-Out of scope, so there are no models for donations, fundraising campaigns, grants, budgets, or payments. Space pricing is informational only.
+Raising funds is out of scope, so there are no models for donations, fundraising campaigns, grants, budgets, or payments. Space pricing is informational only.
 
 ## Status enums in one place
 
@@ -36,13 +37,14 @@ Out of scope, so there are no models for donations, fundraising campaigns, grant
 | EventSpace (venue) | `PendingVerification`, `Verified`, `Paused`, `Suspended`, `Deactivated` |
 | HostMember | `Active`, `Removed` (roles: `Host`, `Co-Host`) |
 | JoinRequest | `Pending`, `Approved`, `Declined`, `Escalated` |
-| Reviewer | `PendingVerification`, `Verified`, `Rejected`, `ReverificationDue`, `Suspended` |
-| SponsorInvite | `Sent`, `Accepted`, `Declined`, `Expired`, `Blocked` |
+| Reviewer | `PendingVerification`, `WaitingForInfo`, `Verified`, `Rejected`, `ReverificationDue`, `Inactive`, `Suspended` |
+| ReviewerInvite | `Sent`, `Accepted`, `Declined`, `Expired`, `Blocked` |
+| CoLeadInvite | `Sent`, `Accepted`, `Declined`, `Expired`, `Revoked` |
 | Space | `Draft`, `PendingApproval`, `Live`, `Hidden` |
 | Address | `Validated`, `CorrectedAccepted`, `PinOnly`, `NeedsReview`, `Invalid` |
-| Initiative | `Draft`, `PendingReview`, `Approved`, `ChangesRequested`, `Rejected`, `RenewalDue`, `Archived` |
+| Initiative | `Draft`, `PendingReviewerReview`, `PendingAdminReview`, `Approved`, `ChangesRequested`, `Rejected`, `RenewalDue`, `Archived` |
 | Booking | `Draft`, `PendingReview`, `PendingHost`, `Confirmed`, `Declined`, `Cancelled`, `Completed`, `NoShow` |
-| PublicEvent | `Published`, `Unpublished` |
+| EventAd | `Published`, `Unpublished` |
 | Case | `Open`, `InReview`, `WaitingForInfo`, `Resolved` |
 
 ## Who can change a booking's status
@@ -54,3 +56,14 @@ Out of scope, so there are no models for donations, fundraising campaigns, grant
 | `PendingHost` → `Confirmed` or `Declined` | Host member with the `Host` or `Co-Host` role (automatic if the space has auto-approve on) |
 | any pending or `Confirmed` → `Cancelled` | Student, Host, or Admin |
 | `Confirmed` → `Completed` or `NoShow` | System, after the end time, based on `CheckIn` |
+
+## Who can change an initiative's status
+
+| From → To | Who |
+| --- | --- |
+| `Draft` → `PendingReviewerReview` | Lead student |
+| `PendingReviewerReview` → `PendingAdminReview`, `ChangesRequested`, or `Rejected` | Reviewer (the club advisor for a `SchoolClub`) |
+| `PendingAdminReview` → `Approved`, `ChangesRequested`, or `Rejected` | Admin |
+| `ChangesRequested` → `PendingReviewerReview` | Lead or co-lead, after editing |
+| `Approved` → `RenewalDue` | System, every August 31 |
+| `Approved` → `Archived` | Lead student |

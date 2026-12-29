@@ -10,7 +10,7 @@
   "name": "Anil Rao",
   "email": "arao@school.edu",
   "phone": "+1-425-555-0111",
-  "role": "FacultyAdvisor",
+  "role": "ClubAdvisor",
   "affiliation": "Jackson High School",
   "affiliationWebsite": "https://jhs.example.edu",
   "ageConfirmed18Plus": true,
@@ -23,21 +23,22 @@
     "verifiedAt": "2026-09-01T16:05:00Z",
     "expiresAt": "2028-09-01"
   },
-  "sponsorCode": "RAO-4821",
   "maxActiveInitiatives": 10,
-  "status": "Verified"
+  "status": "Verified",
+  "statusReason": null,
+  "lastActiveAt": "2026-12-10T18:00:00Z"
 }
 ```
 
-`role`: `FacultyAdvisor` | `Teacher` | `SchoolStaff` | `Coach` | `Librarian` | `FaithLeader` | `NonprofitBoardMember` | `CommunityStaff` | `Mentor` | `Other`
+`role`: `ClubAdvisor` | `Teacher` | `SchoolStaff` | `Coach` | `Librarian` | `FaithLeader` | `NonprofitBoardMember` | `CommunityStaff` | `Mentor` | `Other`
 `verification.method`: `SchoolEmailDomain` | `OrgEmailDomain` | `PublicListing` | `Reference` | `Letter`
-`status`: `PendingVerification` | `Verified` | `Rejected` | `ReverificationDue` | `Suspended`
+`status`: `PendingVerification` | `WaitingForInfo` | `Verified` | `Rejected` | `ReverificationDue` | `Inactive` | `Suspended`. Each status is defined in [reviewer-registration.md](reviewer-registration.md#reviewer-profile-status).
 
-`verifiedByAdminId` is null when the school email domain verified the reviewer automatically. `sponsorCode` is issued only after verification.
+`verifiedByAdminId` is null when the school email domain verified the reviewer automatically. `statusReason` holds the reason for `WaitingForInfo`, `Rejected`, `Inactive`, or `Suspended`. `lastActiveAt` drives the 12-month inactivity rule.
 
-## SponsorInvite
+## ReviewerInvite
 
-The request for a reviewer to sponsor one initiative. It's created from an email invite or a sponsor code.
+The request for a reviewer to take on one initiative. It's created when a student names the reviewer at registration. For a `SchoolClub`, the club advisor's email is used.
 
 ```json
 {
@@ -46,7 +47,6 @@ The request for a reviewer to sponsor one initiative. It's created from an email
   "invitedByStudentId": "stu_001",
   "reviewerEmail": "arao@school.edu",
   "reviewerId": "rev_001",
-  "source": "Email",
   "conflictAttestedAt": "2026-09-02T15:00:00Z",
   "conflictCheck": "Pass",
   "status": "Accepted",
@@ -55,7 +55,6 @@ The request for a reviewer to sponsor one initiative. It's created from an email
 }
 ```
 
-`source`: `Email` | `SponsorCode`
 `conflictCheck`: `Pass` | `GuardianMatch` | `MemberMatch`
 `status`: `Sent` | `Accepted` | `Declined` | `Expired` | `Blocked`
 
@@ -94,7 +93,7 @@ Lets repeat sessions skip reviewer review.
 
 ## Relationships
 
-- One `Reviewer` can sponsor many `Initiative` records (default maximum 10 active).
-- Each `Initiative` has one accepted `SponsorInvite` for its current reviewer.
+- One `Reviewer` can be the Reviewer for many `Initiative` records (default maximum 10 active).
+- Each `Initiative` has one accepted `ReviewerInvite` for its current reviewer.
 - Each `ReviewDecision` belongs to one `Reviewer` and points to one `Initiative` or `Booking`.
 - One `Initiative` can have several `StandingApproval` records.
